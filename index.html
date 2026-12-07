@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f35">
+  <title>Trade Link — Find your next good thing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #19362f;
+      --muted: #71807a;
+      --green: #1d5b49;
+      --green-dark: #153f35;
+      --lime: #d7ed9f;
+      --paper: #fbfaf6;
+      --line: #e8e9e1;
+      --orange: #e98d52;
+      --shadow: 0 16px 40px rgba(32, 54, 43, .08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(25, 54, 47, .08);
+      background: rgba(251, 250, 246, .94);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; letter-spacing: -.8px; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px;
+      color: var(--green-dark); background: var(--lime); font-size: 19px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 31px; margin-left: auto; color: #53665e; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links button { border: 0; padding: 0 4px; color: inherit; background: transparent; font-weight: 600; }
+    .nav-links button:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 11px; }
+    .account-label { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .button {
+      border: 0; border-radius: 11px; padding: 11px 17px; font-weight: 700;
+      transition: transform .16s ease, background .16s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { color: white; background: var(--green); }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-soft { color: var(--green); background: #edf2e8; }
+    .button-plain { padding: 9px 12px; color: var(--green); background: transparent; }
+    .icon-button {
+      border: 1px solid var(--line); background: white; color: var(--ink);
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      position: relative; font-size: 18px;
+    }
+    .chat-dot { position: absolute; width: 8px; height: 8px; right: 8px; top: 7px; border-radius: 50%; background: var(--orange); border: 1px solid white; }
+
+    .hero {
+      position: relative; overflow: hidden; margin-top: 28px; min-height: 340px; border-radius: 24px;
+      display: flex; align-items: center; padding: 52px 58px; color: white;
+      background: var(--green-dark);
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 470px; height: 470px; right: 9%; top: -245px; background: rgba(215,237,159,.13); }
+    .hero::after { width: 330px; height: 330px; right: -15px; bottom: -240px; background: rgba(233,141,82,.34); }
+    .hero-copy { position: relative; z-index: 1; width: min(620px, 70%); }
+    .eyebrow { color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    .hero h1 { margin: 12px 0 12px; max-width: 580px; font-size: clamp(36px, 5vw, 57px); line-height: 1.04; letter-spacing: -2.5px; }
+    .hero p { max-width: 520px; margin: 0; color: #d3e2d9; font-size: 16px; }
+    .hero-art { position: absolute; z-index: 1; right: 8%; bottom: 30px; width: 270px; height: 250px; display: grid; place-items: center; }
+    .art-disc { width: 230px; height: 230px; border-radius: 50%; display: grid; place-items: center; background: #d7ed9f; box-shadow: 0 22px 40px rgba(0,0,0,.18); transform: rotate(-8deg); }
+    .art-bag { font-size: 128px; filter: drop-shadow(0 13px 10px rgba(36,56,39,.2)); }
+    .art-tag { position: absolute; right: 0; bottom: 20px; padding: 10px 15px; color: var(--green-dark); background: white; border-radius: 12px; font-size: 13px; font-weight: 800; box-shadow: var(--shadow); transform: rotate(4deg); }
+    .hero-search {
+      display: flex; align-items: center; gap: 9px; max-width: 600px; margin-top: 27px; padding: 7px;
+      border-radius: 14px; background: white; box-shadow: 0 10px 24px rgba(0,0,0,.12);
+    }
+    .search-icon { padding-left: 9px; color: var(--green); font-size: 18px; }
+    .hero-search input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 10px 2px; color: var(--ink); }
+    .hero-search .button { white-space: nowrap; padding: 11px 20px; }
+
+    .trust-row { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; padding: 22px 4px 8px; color: var(--muted); font-size: 13px; }
+    .trust-row span { display: flex; align-items: center; gap: 7px; }
+    .trust-row b { color: var(--green); font-size: 16px; }
+    .dashboard { padding: 38px 0 52px; }
+    .dashboard-hero {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 31px 34px;
+      border-radius: 20px; color: white; background: var(--green-dark);
+    }
+    .dashboard-hero .eyebrow { color: var(--lime); }
+    .dashboard-hero h1 { margin: 8px 0 5px; font-size: clamp(28px, 4vw, 38px); line-height: 1.1; letter-spacing: -1.3px; }
+    .dashboard-hero p { margin: 0; color: #d3e2d9; }
+    .dashboard-hero .button { flex: 0 0 auto; color: var(--green-dark); background: var(--lime); }
+    .dashboard-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+    .dashboard-stat { padding: 19px 21px; border: 1px solid var(--line); border-radius: 15px; background: white; }
+    .dashboard-stat span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .dashboard-stat strong { display: block; margin-top: 5px; color: var(--green-dark); font-size: 27px; letter-spacing: -.8px; }
+    .dashboard-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .dashboard-panel { min-width: 0; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .dashboard-panel.full { grid-column: 1/-1; }
+    .dashboard-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; }
+    .dashboard-panel h2 { margin: 0; font-size: 17px; letter-spacing: -.3px; }
+    .dashboard-panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .dashboard-list { display: grid; gap: 9px; }
+    .dashboard-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid #eef0ea; border-radius: 11px; background: #fcfcf9; }
+    .dashboard-row-main { min-width: 0; }
+    .dashboard-row strong { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .dashboard-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .dashboard-row-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .dashboard-row button { border: 0; padding: 7px 9px; border-radius: 8px; color: var(--green); background: #edf2e8; font-size: 11px; font-weight: 800; }
+    .dashboard-row button.danger { color: #9a4538; background: #fff0ec; }
+    .dashboard-empty { padding: 18px 12px; border: 1px dashed #d7ded3; border-radius: 11px; color: var(--muted); text-align: center; font-size: 13px; }
+    .dashboard-link { margin-top: 13px; }
+    .reviews-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .reviews-section h3 { margin: 0 0 10px; font-size: 16px; }
+    .review-summary { margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+    .review-summary strong, .review-stars { color: #b86f21; }
+    .review-list { display: grid; gap: 9px; max-height: 220px; overflow: auto; margin-bottom: 17px; }
+    .review-item { padding: 11px 12px; border: 1px solid #eef0ea; border-radius: 10px; background: #fcfcf9; }
+    .review-item-head { display: flex; justify-content: space-between; gap: 10px; }
+    .review-item strong { font-size: 12px; }
+    .review-item time { color: var(--muted); font-size: 11px; }
+    .review-item p { margin: 6px 0 0; color: #52635b; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .review-form { padding-top: 15px; border-top: 1px solid #f0f0eb; }
+    .star-picker { display: flex; gap: 3px; margin: 3px 0 12px; }
+    .star-picker button { border: 0; padding: 3px 5px; color: #b86f21; background: transparent; font-size: 25px; line-height: 1; }
+    .review-prompt { margin-top: 12px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 45px 0 18px; }
+    .section-head h2 { margin: 0; font-size: 26px; letter-spacing: -.8px; }
+    .section-head p { margin: 5px 0 0; color: var(--muted); }
+    .category-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 5px; scrollbar-width: none; }
+    .category-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px;
+      background: white; color: #52635b; font-size: 13px; font-weight: 700;
+    }
+    .chip.active { color: white; border-color: var(--green); background: var(--green); }
+
+    .market-layout { display: grid; grid-template-columns: 220px 1fr; gap: 27px; align-items: start; margin-top: 20px; }
+    .filters {
+      padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: white;
+      position: sticky; top: 18px;
+    }
+    .filters h3 { margin: 0 0 17px; font-size: 16px; }
+    .filter-label { display: block; margin: 16px 0 8px; color: #53665e; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; }
+    .filter-input, .field {
+      width: 100%; padding: 11px 12px; border: 1px solid #e1e5dc; border-radius: 10px;
+      outline: 0; color: var(--ink); background: white;
+    }
+    .filter-input:focus, .field:focus, textarea:focus { border-color: #78a38c; box-shadow: 0 0 0 3px rgba(29,91,73,.1); }
+    .price-range { display: flex; gap: 8px; align-items: center; color: #9aa39c; }
+    .price-range .filter-input { min-width: 0; }
+    .check-row { display: flex; gap: 9px; align-items: center; margin: 11px 0; color: #52635b; font-size: 13px; }
+    input[type="checkbox"] { accent-color: var(--green); }
+    .filter-reset { width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 9px; color: var(--green); background: #f0f4ed; font-size: 13px; font-weight: 700; }
+
+    .results-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 1px 0 15px; }
+    .results-count { color: var(--muted); font-size: 13px; }
+    .results-count strong { color: var(--ink); }
+    .sort-select { border: 0; padding: 8px 10px; color: #53665e; background: transparent; font-size: 13px; font-weight: 700; outline: 0; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; transition: transform .18s ease, box-shadow .18s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .product-photo { height: 172px; position: relative; display: grid; place-items: center; overflow: hidden; background: #e6ecdc; }
+    .product-photo img, .product-photo video { width: 100%; height: 100%; object-fit: cover; }
+    .photo-emoji { font-size: 75px; filter: drop-shadow(0 9px 8px rgba(28,48,35,.17)); }
+    .tone-sage { background: linear-gradient(135deg,#d9e7cb,#f4e6d3); }
+    .tone-peach { background: linear-gradient(135deg,#f6d8c0,#f6eadb); }
+    .tone-blue { background: linear-gradient(135deg,#d5e5e6,#e7eadb); }
+    .tone-lilac { background: linear-gradient(135deg,#e6dceb,#f3e7d9); }
+    .tone-yellow { background: linear-gradient(135deg,#f2e7b9,#f7eee0); }
+    .photo-label { position: absolute; left: 11px; top: 11px; padding: 5px 9px; border-radius: 7px; color: var(--green-dark); background: rgba(255,255,255,.92); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+    .favorite { position: absolute; top: 9px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%; color: #52635b; background: rgba(255,255,255,.92); font-size: 18px; }
+    .favorite.saved { color: #d56555; }
+    .card-body { padding: 13px 14px 14px; }
+    .seller-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+    .seller { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .avatar { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; border-radius: 50%; color: var(--green); background: #edf2e8; font-size: 10px; font-weight: 800; }
+    .verified { color: var(--green); }
+    .card h3 { margin: 10px 0 2px; overflow: hidden; font-size: 15px; letter-spacing: -.2px; text-overflow: ellipsis; white-space: nowrap; }
+    .card-location { color: var(--muted); font-size: 12px; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 13px; padding-top: 11px; border-top: 1px solid #f0f0eb; }
+    .price { color: var(--green-dark); font-size: 18px; font-weight: 800; letter-spacing: -.4px; }
+    .price small { color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+    .card-action { border: 0; padding: 7px 10px; border-radius: 8px; color: var(--green); background: #edf2e8; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .empty-state { grid-column: 1/-1; padding: 48px 20px; border: 1px dashed #d7ded3; border-radius: 16px; text-align: center; color: var(--muted); }
+
+    .venue-banner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 25px; overflow: hidden; margin: 58px 0; padding: 30px 34px; border-radius: 20px; background: #eef1e6; }
+    .venue-banner::after { content: "⌂"; position: absolute; right: 235px; bottom: -72px; color: rgba(29,91,73,.08); font-size: 230px; line-height: 1; }
+    .venue-copy { position: relative; z-index: 1; }
+    .venue-copy .eyebrow { color: var(--green); }
+    .venue-copy h2 { margin: 7px 0 4px; font-size: 24px; letter-spacing: -.8px; }
+    .venue-copy p { margin: 0; color: var(--muted); }
+    .venue-banner .button { position: relative; z-index: 1; white-space: nowrap; }
+    footer { padding: 22px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+
+    .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: none; place-items: center; padding: 20px; background: rgba(16,35,29,.48); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(520px, 100%); max-height: min(90vh, 800px); overflow: auto; padding: 25px; border-radius: 18px; background: white; box-shadow: 0 24px 80px rgba(0,0,0,.2); }
+    .modal.wide { width: min(760px, 100%); }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 15px; margin-bottom: 20px; }
+    .modal-head h2 { margin: 0; font-size: 22px; letter-spacing: -.5px; }
+    .modal-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .close-button { width: 34px; height: 34px; border: 0; border-radius: 9px; color: #65756d; background: #f2f4ef; font-size: 20px; line-height: 1; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field { min-width: 0; }
+    .form-field.full { grid-column: 1/-1; }
+    .form-field label { display: block; margin-bottom: 6px; color: #53665e; font-size: 12px; font-weight: 700; }
+    textarea.field { min-height: 94px; resize: vertical; }
+    .upload-box { padding: 15px; border: 1px dashed #cbd6c9; border-radius: 11px; text-align: center; color: var(--muted); background: #fafbf8; font-size: 12px; }
+    .upload-box input { display: block; width: 100%; margin-top: 9px; font-size: 12px; }
+    .media-actions { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+    .media-preview { max-width: 100%; max-height: 180px; margin: 12px auto 0; border-radius: 10px; object-fit: contain; }
+    .form-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .modal-submit { width: 100%; margin-top: 18px; }
+    .notice { margin: 13px 0 0; padding: 10px 12px; border-radius: 9px; color: var(--green); background: #edf5e6; font-size: 13px; }
+    .notice.error { color: #8e342b; background: #fff0ec; }
+    .role-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+    .role-card { display: flex; gap: 10px; align-items: center; padding: 13px; border: 1px solid var(--line); border-radius: 12px; text-align: left; color: var(--ink); background: white; }
+    .role-card[aria-pressed="true"] { border-color: var(--green); background: #f0f5eb; box-shadow: 0 0 0 2px rgba(29,91,73,.08); }
+    .role-card-icon { font-size: 22px; }
+    .role-card strong, .role-card small { display: block; }
+    .role-card small { margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .auth-mode-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 15px; color: var(--muted); font-size: 13px; }
+    .auth-link { border: 0; padding: 4px 0; color: var(--green); background: transparent; font-weight: 800; }
+    .config-link { width: 100%; margin-top: 13px; border: 0; color: var(--green); background: transparent; font-size: 12px; font-weight: 700; }
+    .camera-frame { overflow: hidden; border-radius: 12px; background: #14251f; }
+    .camera-frame video { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
+    .camera-actions { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+    .camera-actions .button { min-width: 130px; }
+    .chat-layout { display: grid; grid-template-columns: 205px 1fr; height: 390px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .chat-list { padding: 10px; border-right: 1px solid var(--line); background: #fafbf8; }
+    .chat-person { display: flex; gap: 9px; width: 100%; padding: 10px 7px; border: 0; border-radius: 9px; text-align: left; color: var(--ink); background: transparent; }
+    .chat-person.active, .chat-person:hover { background: #edf2e8; }
+    .chat-person strong { display: block; font-size: 12px; }
+    .chat-person small { display: block; overflow: hidden; max-width: 130px; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .conversation { display: flex; flex-direction: column; min-width: 0; }
+    .conversation-title { padding: 12px 15px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800; }
+    .messages { display: flex; flex: 1; flex-direction: column; gap: 9px; overflow: auto; padding: 14px; }
+    .message { align-self: flex-start; max-width: 85%; padding: 9px 11px; border-radius: 12px 12px 12px 3px; color: #52635b; background: #f0f2ed; font-size: 12px; }
+    .message.mine { align-self: flex-end; border-radius: 12px 12px 3px 12px; color: white; background: var(--green); }
+    .chat-compose { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+    .chat-compose input { min-width: 0; flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 9px; outline: 0; }
+
+    @media (max-width: 900px) {
+      .hero-art { right: 2%; transform: scale(.8); transform-origin: right center; }
+      .hero-copy { width: 75%; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { gap: 16px; }
+      .nav-links #howItWorksNav, .nav-actions #sellButton { display: none; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 30px, 520px); }
+      .topbar { height: 66px; }
+      .nav-links { display: none; }
+      .nav-actions #sellButton { display: none; }
+      .brand { font-size: 19px; }
+      .hero { min-height: 370px; margin-top: 15px; padding: 30px 23px; align-items: flex-start; }
+      .hero-copy { width: 100%; }
+      .hero h1 { max-width: 420px; font-size: 42px; }
+      .hero p { max-width: 390px; font-size: 14px; }
+      .hero-search { position: relative; z-index: 2; margin-top: 20px; }
+      .hero-art { right: -18px; bottom: -84px; opacity: .43; transform: scale(.67); }
+      .section-head { margin-top: 33px; }
+      .section-head h2 { font-size: 22px; }
+      .dashboard { padding-top: 22px; }
+      .dashboard-hero { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .dashboard-stats { gap: 9px; }
+      .dashboard-stat { padding: 14px; }
+      .dashboard-stat strong { font-size: 23px; }
+      .dashboard-columns { grid-template-columns: 1fr; }
+      .dashboard-panel.full { grid-column: auto; }
+      .market-layout { grid-template-columns: 1fr; gap: 12px; }
+      .filters { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 15px; }
+      .filters h3 { grid-column: 1/-1; margin-bottom: 4px; }
+      .filters .filter-label { margin-top: 10px; }
+      .filters .filter-label:first-of-type, .filters #locationFilter { grid-column: 1/-1; }
+      .filter-reset { grid-column: 1/-1; }
+      .product-grid { gap: 10px; }
+      .product-photo { height: 140px; }
+      .photo-emoji { font-size: 59px; }
+      .card-body { padding: 11px; }
+      .card h3 { font-size: 13px; }
+      .card-location { font-size: 11px; }
+      .card-bottom { align-items: flex-end; }
+      .price { font-size: 16px; }
+      .card-action { padding: 7px; font-size: 10px; }
+      .venue-banner { align-items: flex-start; flex-direction: column; margin: 42px 0; padding: 24px; }
+      .venue-banner::after { right: 10px; }
+      .venue-copy h2 { font-size: 21px; }
+      .footer-inner { flex-direction: column; }
+      .modal { padding: 20px; }
+      .chat-layout { grid-template-columns: 130px 1fr; height: 370px; }
+      .chat-person small { max-width: 90px; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 22px); }
+      .hero h1 { font-size: 37px; }
+      .hero-search .button { padding: 10px 12px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-photo { height: 190px; }
+      .filters { grid-template-columns: 1fr; }
+      .filters h3, .filters .filter-label:first-of-type, .filters #locationFilter, .filter-reset { grid-column: auto; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Trade Link home"><span class="brand-mark">↗</span>trade link</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#market" id="exploreNav">Explore</a>
+        <a href="#venues" id="venuesNav">Venues</a>
+        <a href="#how-it-works" id="howItWorksNav">How it works</a>
+        <button class="button button-plain" id="dashboardNav" type="button" hidden>Dashboard</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="button button-soft" id="sellButton">＋ Sell something</button>
+        <button class="button button-soft account-label" id="accountButton">Log in</button>
+        <button class="icon-button" id="messagesButton" aria-label="Open messages">✉<span class="chat-dot"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="appNotice" aria-live="polite"></div>
+    <section class="dashboard" id="buyerDashboard" hidden aria-labelledby="buyerDashboardTitle">
+      <div class="dashboard-hero">
+        <div>
+          <div class="eyebrow">Buyer dashboard</div>
+          <h1 id="buyerDashboardTitle">Your Trade Link home</h1>
+          <p>Keep track of saved finds, conversations and venue requests.</p>
+        </div>
+        <button class="button" id="buyerExploreButton" type="button">Explore marketplace&nbsp; →</button>
+      </div>
+      <div class="dashboard-stats">
+        <article class="dashboard-stat"><span>Saved listings</span><strong id="buyerSavedCount">0</strong></article>
+        <article class="dashboard-stat"><span>Conversations</span><strong id="buyerMessageCount">0</strong></article>
+        <article class="dashboard-stat"><span>Venue requests</span><strong id="buyerBookingCount">0</strong></article>
+      </div>
+      <div class="dashboard-columns">
+        <section class="dashboard-panel">
+          <div class="dashboard-panel-head"><div><h2>Saved listings</h2><p>Your bookmarked finds.</p></div></div>
+          <div class="dashboard-list" id="buyerSavedList"></div>
+        </section>
+        <section class="dashboard-panel">
+          <div class="dashboard-panel-head"><div><h2>Recent conversations</h2><p>Pick up where you left off.</p></div></div>
+          <div class="dashboard-list" id="buyerRecentChats"></div>
+          <button class="button button-soft dashboard-link" id="buyerInboxButton" type="button">Open messages</button>
+        </section>
+        <section class="dashboard-panel full">
+          <div class="dashboard-panel-head"><div><h2>Venue requests</h2><p>Your booking requests.</p></div></div>
+          <div class="dashboard-list" id="buyerBookings"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="dashboard" id="sellerDashboard" hidden aria-labelledby="sellerDashboardTitle">
+      <div class="dashboard-hero">
+        <div>
+          <div class="eyebrow">Seller dashboard</div>
+          <h1 id="sellerDashboardTitle">Your business at a glance</h1>
+          <p>Manage your offers and follow up on buyer interest.</p>
+        </div>
+        <div class="dashboard-actions">
+          <button class="button" id="sellerExploreButton" type="button">Marketplace</button>
+          <button class="button" id="sellerCreateListing" type="button">＋ Create a listing</button>
+        </div>
+      </div>
+      <div class="dashboard-stats">
+        <article class="dashboard-stat"><span>Active listings</span><strong id="sellerListingCount">0</strong></article>
+        <article class="dashboard-stat"><span>Conversations</span><strong id="sellerMessageCount">0</strong></article>
+        <article class="dashboard-stat"><span>Booking requests</span><strong id="sellerBookingCount">0</strong></article>
+      </div>
+      <div class="dashboard-columns">
+        <section class="dashboard-panel full">
+          <div class="dashboard-panel-head"><div><h2>Your listings</h2><p>Only listings created by this seller account appear here.</p></div></div>
+          <div class="dashboard-list" id="sellerListings"></div>
+        </section>
+        <section class="dashboard-panel">
+          <div class="dashboard-panel-head"><div><h2>Buyer conversations</h2><p>Messages related to your listings.</p></div></div>
+          <div class="dashboard-list" id="sellerRecentChats"></div>
+          <button class="button button-soft dashboard-link" id="sellerInboxButton" type="button">Open messages</button>
+        </section>
+        <section class="dashboard-panel">
+          <div class="dashboard-panel-head"><div><h2>Venue booking requests</h2><p>Requests for venues you listed.</p></div></div>
+          <div class="dashboard-list" id="sellerBookings"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="marketplaceView">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">Good finds. Great connections.</div>
+        <h1 id="heroTitle">Your next great find is closer.</h1>
+        <p>Discover products, local services and spaces from independent sellers in your community.</p>
+        <form class="hero-search" id="searchForm" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="What are you looking for?" aria-label="Search products and services">
+          <button class="button button-primary" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-disc"><span class="art-bag">👜</span></div>
+        <div class="art-tag">Made nearby, made with care</div>
+      </div>
+    </section>
+
+    <div class="trust-row" id="how-it-works">
+      <span><b>✳</b> Find local makers</span>
+      <span><b>✓</b> Chat with sellers directly</span>
+      <span><b>⌂</b> Book a space for your next event</span>
+    </div>
+
+    <section id="market">
+      <div class="section-head">
+        <div>
+          <h2>Explore the marketplace</h2>
+          <p>One-of-a-kind finds and helpful local services.</p>
+        </div>
+        <button class="button button-plain" id="sellButtonSecondary">＋ List your offer</button>
+      </div>
+      <div class="category-row" id="categoryRow" aria-label="Marketplace categories">
+        <button class="chip active" data-category="All">✦ Everything</button>
+        <button class="chip" data-category="Home">⌂ Home & living</button>
+        <button class="chip" data-category="Fashion">◈ Fashion</button>
+        <button class="chip" data-category="Food">♨ Food & drink</button>
+        <button class="chip" data-category="Services">✳ Services</button>
+        <button class="chip" data-category="Venues">▣ Venues</button>
+      </div>
+
+      <div class="market-layout">
+        <aside class="filters" aria-label="Filter listings">
+          <h3>Make it yours</h3>
+          <label class="filter-label" for="locationFilter">Near</label>
+          <input class="filter-input" id="locationFilter" type="text" placeholder="Any location">
+          <label class="filter-label">Your budget (K)</label>
+          <div class="price-range">
+            <input class="filter-input" id="minPrice" type="number" min="0" placeholder="K min" aria-label="Minimum price in kwacha">
+            <span>–</span>
+            <input class="filter-input" id="maxPrice" type="number" min="0" placeholder="K max" aria-label="Maximum price in kwacha">
+          </div>
+          <label class="filter-label" for="typeFilter">Listing type</label>
+          <select class="filter-input" id="typeFilter">
+            <option value="all">All offers</option>
+            <option value="Product">Products</option>
+            <option value="Service">Services</option>
+            <option value="Venue">Venues</option>
+          </select>
+          <label class="check-row"><input type="checkbox" id="verifiedFilter"> Verified sellers</label>
+          <button class="filter-reset" id="resetFilters">Clear all filters</button>
+        </aside>
+
+        <div>
+          <div class="results-bar">
+            <div class="results-count" id="resultsCount" aria-live="polite"></div>
+            <select class="sort-select" id="sortFilter" aria-label="Sort listings">
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: Low to high</option>
+              <option value="high">Price: High to low</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="venue-banner" id="venues">
+      <div class="venue-copy">
+        <div class="eyebrow">Make room for good things</div>
+        <h2>Need a space for your next gathering?</h2>
+        <p>Browse local venues and book the right place for your occasion.</p>
+      </div>
+      <button class="button button-primary" id="venueButton">Explore & book venues&nbsp; →</button>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Trade Link · A little closer to local.</span>
+      <span>Trade Link · Local marketplace connections.</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="listingTitle">Share what you offer</h2><p>Connect with people looking for just what you have.</p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <form id="listingForm">
+        <div class="form-grid">
+          <div class="form-field full"><label for="listingName">Listing title</label><input class="field" id="listingName" required maxlength="70" placeholder="e.g. Handwoven market basket"></div>
+          <div class="form-field"><label for="listingCategory">Category (optional)</label><input class="field" id="listingCategory" list="listingCategoryOptions" maxlength="40" placeholder="e.g. Clothes, food, or leave blank"><datalist id="listingCategoryOptions"><option value="Home"><option value="Fashion"><option value="Clothes"><option value="Food"><option value="Services"><option value="Venues"></datalist></div>
+          <div class="form-field"><label for="listingPrice">Price (K)</label><input class="field" id="listingPrice" type="number" min="0" step="0.01" required placeholder="0.00"></div>
+          <div class="form-field"><label for="listingLocation">Location</label><input class="field" id="listingLocation" required maxlength="120" placeholder="Town or neighbourhood"></div>
+          <div class="form-field"><label for="listingSeller">Seller / business name</label><input class="field" id="listingSeller" required maxlength="120" placeholder="Your name or business"></div>
+          <div class="form-field full"><label for="listingDescription">Tell people about it</label><textarea class="field" id="listingDescription" maxlength="400" placeholder="What makes this offer special?"></textarea></div>
+          <div class="form-field full">
+            <label for="listingMedia">Add a photo or video</label>
+            <div class="upload-box">Show your offer at its best.<input id="listingMedia" type="file" accept="image/*,video/*">
+              <div class="media-actions"><button class="button button-soft" id="cameraButton" type="button">◎ Take a photo</button></div>
+              <p class="form-note" id="mediaNote">Choose a file or take a photo with your camera.</p>
+              <img class="media-preview" id="cameraPreview" alt="Captured listing photo preview" hidden>
+            </div>
+          </div>
+        </div>
+        <button class="button button-primary modal-submit" type="submit">Publish listing</button>
+        <div id="listingNotice" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="bookingTitle">Find your event space</h2><p>Tell us what you’re planning and we’ll help you get started.</p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-field full"><label for="venueChoice">Venue</label><select class="field" id="venueChoice"><option>Garden courtyard · from K180/day</option><option>Bright studio loft · from K240/day</option><option>Community hall · from K120/day</option></select></div>
+          <div class="form-field"><label for="bookingDate">Preferred date</label><input class="field" id="bookingDate" type="date" required></div>
+          <div class="form-field"><label for="guestCount">Guests</label><input class="field" id="guestCount" type="number" min="1" max="500" required placeholder="e.g. 40"></div>
+          <div class="form-field full"><label for="bookingEmail">Email for the venue host</label><input class="field" id="bookingEmail" type="email" required placeholder="you@example.com"></div>
+          <div class="form-field full"><label for="bookingNotes">A note for the host (optional)</label><textarea class="field" id="bookingNotes" maxlength="1000" placeholder="Share a little about your event"></textarea></div>
+        </div>
+        <button class="button button-primary modal-submit" type="submit">Request a booking</button>
+        <div id="bookingNotice" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <div class="modal wide">
+      <div class="modal-head">
+        <div><h2 id="chatTitle">Your conversations</h2><p>Ask a seller a question or talk through the details.</p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-list" id="chatList"></div>
+        <div class="conversation">
+          <div class="conversation-title" id="conversationTitle"></div>
+          <div class="messages" id="messages"></div>
+          <form class="chat-compose" id="chatForm">
+            <input id="chatInput" autocomplete="off" maxlength="4000" placeholder="Write a message…" aria-label="Write a message">
+            <button class="button button-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="detailTitle"></h2><p id="detailSeller"></p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <p id="detailDescription" style="color:#52635b"></p>
+      <div class="card-bottom"><span class="price" id="detailPrice"></span><button class="button button-primary" id="detailContact">Message seller</button></div>
+      <section class="reviews-section" aria-labelledby="reviewsTitle">
+        <div class="review-item-head">
+          <h3 id="reviewsTitle">Ratings & comments</h3>
+          <span class="review-summary" id="productReviewSummary" aria-live="polite">Loading reviews…</span>
+        </div>
+        <div class="review-list" id="productReviewList"></div>
+        <form class="review-form" id="reviewForm" hidden>
+          <h3 id="reviewFormTitle">Leave a review</h3>
+          <label class="filter-label">Your rating</label>
+          <div class="star-picker" id="reviewStars" role="group" aria-label="Choose a rating from 1 to 5 stars">
+            <button type="button" data-rating="1" aria-label="1 star" aria-pressed="false">☆</button>
+            <button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">☆</button>
+            <button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">☆</button>
+            <button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">☆</button>
+            <button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">☆</button>
+          </div>
+          <label class="filter-label" for="reviewComment">Your comment</label>
+          <textarea class="field" id="reviewComment" rows="3" maxlength="1000" required placeholder="Share your experience with this offer"></textarea>
+          <button class="button button-primary modal-submit" id="reviewSubmit" type="submit">Post review</button>
+          <div id="reviewNotice" aria-live="polite"></div>
+        </form>
+        <div class="review-prompt" id="reviewPrompt" hidden>
+          <p class="form-note" id="reviewPromptText"></p>
+          <button class="button button-soft" id="reviewSignInButton" type="button" hidden>Log in to review</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="authTitle">Welcome to Trade Link</h2><p>Choose how you want to use the marketplace.</p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <div id="authFormPanel">
+        <div class="role-choice" role="group" aria-label="Choose account type">
+          <button class="role-card" type="button" data-role="buyer" aria-pressed="true"><span class="role-card-icon">⌕</span><span><strong>Buyer</strong><small>Discover and book</small></span></button>
+          <button class="role-card" type="button" data-role="seller" aria-pressed="false"><span class="role-card-icon">✦</span><span><strong>Seller</strong><small>List and sell offers</small></span></button>
+        </div>
+        <div class="auth-mode-row"><span id="authModeLabel">Sign in to your account</span><button class="auth-link" id="authModeToggle" type="button">Create account</button></div>
+        <form id="authForm">
+          <div class="form-grid">
+            <div class="form-field full" id="authNameField" hidden><label for="authName">Your name</label><input class="field" id="authName" maxlength="80" autocomplete="name" placeholder="Name or business name"></div>
+            <div class="form-field full"><label for="authEmail">Email</label><input class="field" id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+            <div class="form-field full"><label for="authPassword">Password</label><input class="field" id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+          </div>
+          <button class="button button-primary modal-submit" id="authSubmit" type="submit">Sign in</button>
+          <div id="authNotice" aria-live="polite"></div>
+        </form>
+        <button class="config-link" id="openSupabaseSettings" type="button">Connect or configure Supabase</button>
+      </div>
+      <div id="signedInPanel" hidden>
+        <p id="signedInSummary"></p>
+        <button class="button button-soft modal-submit" id="dashboardPanelButton" type="button">Open my dashboard</button>
+        <button class="button button-primary modal-submit" id="signOutButton" type="button">Sign out</button>
+        <div id="signedInNotice" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supabaseSettingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="settingsTitle">Connect Supabase</h2><p>Use your project URL and public client key to enable buyer and seller accounts.</p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <form id="supabaseConfigForm">
+        <div class="form-grid">
+          <div class="form-field full"><label for="supabaseUrl">Project URL</label><input class="field" id="supabaseUrl" type="url" required placeholder="https://your-project.supabase.co"></div>
+          <div class="form-field full"><label for="supabaseKey">Publishable / anon key</label><input class="field" id="supabaseKey" type="password" required autocomplete="off" placeholder="sb_publishable_… or legacy anon key"></div>
+        </div>
+        <p class="form-note">Use your Supabase project URL and publishable key. Never enter a secret/service_role key. Project settings are provided by the app owner; keep database access protected with RLS.</p>
+        <button class="button button-primary modal-submit" type="submit">Connect for this session</button>
+        <div id="supabaseNotice" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2 id="cameraTitle">Take a product photo</h2><p>Allow camera access to capture a photo for your listing.</p></div>
+        <button class="close-button" data-close aria-label="Close">×</button>
+      </div>
+      <div class="camera-frame"><video id="cameraVideo" autoplay muted playsinline></video></div>
+      <div class="camera-actions">
+        <button class="button button-primary" id="capturePhotoButton" type="button">Capture photo</button>
+      </div>
+      <div id="cameraNotice" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    const products = [];
+    const chats = [];
+    const bookingRequests = [];
+    const state = { category: "All", query: "", selectedChat: 0, detailProduct: null, savedIds: [], reviewRating: 0, reviews: [], myReview: null, reviewLoadId: 0, reviewsLoaded: false };
+    const accountState = { mode: "signin", role: "buyer", user: null, displayName: "", pendingListing: false };
+    const SUPABASE_CONFIG = {
+      url: "https://wcyonnhatiguhmigorip.supabase.co",
+      key: "sb_publishable_AxByQKpERB2K_kzRalijOw_eKHvhTzX"
+    };
+    let supabaseClient = null;
+    let supabaseSdkPromise = null;
+    let authSubscription = null;
+    let messageChannel = null;
+    let messageChannelUserId = null;
+    let cameraStream = null;
+    let cameraCapture = null;
+    const $ = (selector) => document.querySelector(selector);
+    const grid = $("#productGrid");
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const money = (value) => "K" + Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    function normalizeListingCategory(category) {
+      const value = String(category || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const aliases = {
+        "home & living": "Home",
+        "home and living": "Home",
+        clothes: "Fashion",
+        clothing: "Fashion",
+        apparel: "Fashion",
+        "food & drink": "Food",
+        "food and drink": "Food",
+        groceries: "Food",
+        service: "Services",
+        venue: "Venues"
+      };
+      if (Object.prototype.hasOwnProperty.call(aliases, value)) return aliases[value];
+      return value ? value[0].toUpperCase() + value.slice(1) : "";
+    }
+
+    function renderProducts() {
+      const min = Number($("#minPrice").value) || 0;
+      const max = $("#maxPrice").value === "" ? Infinity : Number($("#maxPrice").value);
+      const location = $("#locationFilter").value.trim().toLowerCase();
+      const type = $("#typeFilter").value;
+      const verifiedOnly = $("#verifiedFilter").checked;
+      const sort = $("#sortFilter").value;
+      let filtered = products.filter((product) =>
+        (state.category === "All" || normalizeListingCategory(product.category) === state.category) &&
+        (!state.query || `${product.title} ${product.category} ${product.seller} ${product.location}`.toLowerCase().includes(state.query)) &&
+        product.price >= min && product.price <= max &&
+        (!location || product.location.toLowerCase().includes(location)) &&
+        (type === "all" || product.type === type) &&
+        (!verifiedOnly || product.verified)
+      );
+      if (sort === "low") filtered = filtered.slice().sort((a, b) => a.price - b.price);
+      if (sort === "high") filtered = filtered.slice().sort((a, b) => b.price - a.price);
+      $("#resultsCount").innerHTML = `<strong>${filtered.length} ${filtered.length === 1 ? "find" : "finds"}</strong> to explore`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state"><div style="font-size:30px">⌕</div><strong>${products.length ? "No matches just yet" : "No listings yet"}</strong><br>${products.length ? "Try a different search or widen your budget." : "Check back soon, or sign in as a seller to publish the first offer."}</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((product) => `
+        <article class="card">
+          <div class="product-photo ${escapeHtml(product.tone || "tone-sage")}">
+            ${product.media ? (product.mediaType.startsWith("video/") ? `<video src="${product.media}" muted playsinline controls aria-label="${escapeHtml(product.title)}"></video>` : `<img src="${product.media}" alt="${escapeHtml(product.title)}">`) : `<span class="photo-emoji" aria-hidden="true">${escapeHtml(product.emoji || "✦")}</span>`}
+            <span class="photo-label">${escapeHtml(product.tag || product.type)}</span>
+            <button class="favorite ${state.savedIds.includes(String(product.id)) ? "saved" : ""}" aria-label="Save ${escapeHtml(product.title)}" title="Save listing">${state.savedIds.includes(String(product.id)) ? "♥" : "♡"}</button>
+          </div>
+          <div class="card-body">
+            <div class="seller-line"><span class="seller"><span class="avatar">${escapeHtml(product.seller.slice(0, 1).toUpperCase())}</span><span>${escapeHtml(product.seller)}${product.verified ? ' <span class="verified" title="Verified seller">✓</span>' : ""}</span></span><span>${escapeHtml(product.type)}</span></div>
+            <h3 title="${escapeHtml(product.title)}">${escapeHtml(product.title)}</h3>
+            <div class="card-location">⌖ ${escapeHtml(product.location)}</div>
+            <div class="card-bottom"><span class="price">${money(product.price)} <small>${escapeHtml(product.unit || "")}</small></span><button class="card-action" data-detail="${escapeHtml(product.id)}">${product.type === "Venue" ? "View venue" : "View details"}</button></div>
+          </div>
+        </article>`).join("");
+    }
+
+    function showMarketplace() {
+      $("#marketplaceView").hidden = false;
+      $("#buyerDashboard").hidden = true;
+      $("#sellerDashboard").hidden = true;
+    }
+    function showRoleDashboard() {
+      if (!accountState.user) return showMarketplace();
+      const isSeller = accountState.role === "seller";
+      $("#marketplaceView").hidden = true;
+      $("#buyerDashboard").hidden = isSeller;
+      $("#sellerDashboard").hidden = !isSeller;
+      renderDashboard();
+    }
+    function renderChatSummaries(containerId, matchingChats, emptyMessage) {
+      const container = document.getElementById(containerId);
+      if (!matchingChats.length) {
+        container.innerHTML = `<div class="dashboard-empty">${escapeHtml(emptyMessage)}</div>`;
+        return;
+      }
+      container.innerHTML = matchingChats.map((chat) => {
+        const index = chats.indexOf(chat);
+        return `<div class="dashboard-row"><div class="dashboard-row-main"><strong>${escapeHtml(chat.name)}</strong><small>${escapeHtml(chat.preview)}</small></div><div class="dashboard-row-actions"><button type="button" data-open-chat="${index}">Open</button></div></div>`;
+      }).join("");
+    }
+    function renderBookingSummaries(containerId, requests, emptyMessage, sellerView) {
+      const container = document.getElementById(containerId);
+      if (!requests.length) {
+        container.innerHTML = `<div class="dashboard-empty">${escapeHtml(emptyMessage)}</div>`;
+        return;
+      }
+      container.innerHTML = requests.map((request) => `
+        <div class="dashboard-row">
+          <div class="dashboard-row-main">
+            <strong>${escapeHtml(request.venueName)}</strong>
+            <small>${escapeHtml(request.date)} · ${escapeHtml(request.guests)} guests${sellerView ? ` · ${escapeHtml(request.email)}` : ""}</small>
+          </div>
+          <div class="dashboard-row-actions"><strong>${money(request.price)}</strong></div>
+        </div>`).join("");
+    }
+    function renderDashboard() {
+      const user = accountState.user;
+      if (!user) return;
+      const metadata = user.user_metadata || {};
+      const displayName = metadata.display_name || (user.email ? user.email.split("@")[0] : "there");
+      if (accountState.role === "buyer") {
+        const buyerChats = chats.filter((chat) => chat.buyerId === user.id);
+        const saved = state.savedIds.map((id) => products.find((product) => String(product.id) === id)).filter(Boolean);
+        const buyerBookings = bookingRequests.filter((request) => request.requesterId === user.id);
+        $("#buyerDashboardTitle").textContent = `Welcome back, ${displayName}`;
+        $("#buyerSavedCount").textContent = String(saved.length);
+        $("#buyerMessageCount").textContent = String(buyerChats.length);
+        $("#buyerBookingCount").textContent = String(buyerBookings.length);
+        $("#buyerSavedList").innerHTML = saved.length ? saved.map((product) => `
+          <div class="dashboard-row">
+            <div class="dashboard-row-main"><strong>${escapeHtml(product.title)}</strong><small>${money(product.price)} · ${escapeHtml(product.location)}</small></div>
+            <div class="dashboard-row-actions"><button type="button" data-detail="${escapeHtml(product.id)}">View</button></div>
+          </div>`).join("") : '<div class="dashboard-empty">No saved listings yet. Save a marketplace find to see it here.</div>';
+        renderChatSummaries("buyerRecentChats", buyerChats.slice(0, 3), "No conversations yet. Message a seller from any listing.");
+        renderBookingSummaries("buyerBookings", buyerBookings, "No venue requests yet. Browse venues to make a booking request.", false);
+      } else {
+        const ownedListings = products.filter((product) => product.ownerId === user.id);
+        const sellerChats = chats.filter((chat) => chat.sellerOwnerId === user.id);
+        const sellerBookings = bookingRequests.filter((request) => request.ownerId === user.id);
+        $("#sellerDashboardTitle").textContent = `${displayName}’s business`;
+        $("#sellerListingCount").textContent = String(ownedListings.length);
+        $("#sellerMessageCount").textContent = String(sellerChats.length);
+        $("#sellerBookingCount").textContent = String(sellerBookings.length);
+        $("#sellerListings").innerHTML = ownedListings.length ? ownedListings.map((product) => `
+          <div class="dashboard-row">
+            <div class="dashboard-row-main"><strong>${escapeHtml(product.title)}</strong><small>${money(product.price)} · ${escapeHtml(product.category || "Uncategorized")} · ${escapeHtml(product.location)}</small></div>
+            <div class="dashboard-row-actions">
+              <button type="button" data-detail="${escapeHtml(product.id)}">View</button>
+              <button class="danger" type="button" data-remove-listing="${escapeHtml(product.id)}">Remove</button>
+            </div>
+          </div>`).join("") : '<div class="dashboard-empty">You have no listings yet. Create your first offer to start reaching buyers.</div>';
+        renderChatSummaries("sellerRecentChats", sellerChats, "No buyer conversations yet. They’ll appear here when someone contacts you.");
+        renderBookingSummaries("sellerBookings", sellerBookings, "No booking requests yet. Requests for your listed venues will appear here.", true);
+      }
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const focusable = modal.querySelector("input,button,select,textarea");
+      if (focusable) focusable.focus();
+    }
+    function closeModal(modal) {
+      if (modal.id === "cameraModal") stopCamera();
+      modal.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
+    }
+    function setNotice(id, message, isError) {
+      const notice = document.getElementById(id);
+      notice.textContent = message;
+      notice.className = message ? `notice${isError ? " error" : ""}` : "";
+    }
+    function showAppError(error) {
+      setNotice("appNotice", error.message || String(error), true);
+    }
+    function setAccountRole(role) {
+      accountState.role = role;
+      document.querySelectorAll("[data-role]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.role === role));
+      });
+    }
+    function setAuthMode(mode) {
+      accountState.mode = mode;
+      const signingUp = mode === "signup";
+      $("#authModeLabel").textContent = signingUp ? "Create a new account" : "Sign in to your account";
+      $("#authModeToggle").textContent = signingUp ? "Back to sign in" : "Create account";
+      $("#authSubmit").textContent = signingUp ? "Create account" : "Sign in";
+      $("#authNameField").hidden = !signingUp;
+      $("#authName").required = signingUp;
+      $("#authPassword").autocomplete = signingUp ? "new-password" : "current-password";
+      setNotice("authNotice", "", false);
+    }
+    function updateMessageSubscription(user) {
+      if (messageChannel && (!user || messageChannelUserId !== user.id)) {
+        supabaseClient.removeChannel(messageChannel).then((status) => {
+          if (status !== "ok") showAppError(new Error(`Live message channel closed with status: ${status}`));
+        }).catch(showAppError);
+        messageChannel = null;
+        messageChannelUserId = null;
+      }
+      if (!user || !supabaseClient || messageChannel) return;
+      messageChannelUserId = user.id;
+      messageChannel = supabaseClient.channel(`marketplace-messages-${user.id}`)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "marketplace_messages" }, (payload) => {
+          if (accountState.user && payload.new.sender_id !== accountState.user.id && chats.some((chat) => chat.id === payload.new.conversation_id)) {
+            loadUserData().catch(showAppError);
+          }
+        })
+        .subscribe((status, error) => {
+          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            showAppError(error || new Error("Live message updates could not connect."));
+          }
+        });
+    }
+    function updateAuthUI(user, navigateToDashboard) {
+      accountState.user = user;
+      updateMessageSubscription(user);
+      if (user) {
+        $("#accountButton").textContent = `${accountState.role === "seller" ? "Seller" : "Buyer"} account`;
+        $("#accountButton").title = user.email || "";
+        $("#signedInSummary").textContent = `Signed in as ${user.email || "your account"} · ${accountState.role} account.`;
+        $("#authFormPanel").hidden = true;
+        $("#signedInPanel").hidden = false;
+        $("#dashboardNav").hidden = false;
+        setAccountRole(accountState.role);
+        if (navigateToDashboard || $("#marketplaceView").hidden) showRoleDashboard();
+        else renderDashboard();
+      } else {
+        state.savedIds = [];
+        accountState.displayName = "";
+        $("#accountButton").textContent = "Log in";
+        $("#accountButton").title = "Log in or create an account";
+        $("#authFormPanel").hidden = false;
+        $("#signedInPanel").hidden = true;
+        $("#dashboardNav").hidden = true;
+        showMarketplace();
+      }
+      if (state.detailProduct && $("#detailModal").classList.contains("open")) {
+        loadProductReviews(state.detailProduct);
+      }
+    }
+    function startSellerListing() {
+      if (accountState.user && accountState.role === "seller") {
+        accountState.pendingListing = false;
+        const metadata = accountState.user.user_metadata || {};
+        if (!$("#listingSeller").value) $("#listingSeller").value = metadata.display_name || accountState.user.email || "";
+        openModal("listingModal");
+        return;
+      }
+      accountState.pendingListing = true;
+      if (accountState.user) {
+        setNotice("signedInNotice", "This is a buyer account. Sign out to switch to a seller account before posting.", true);
+        openModal("authModal");
+        return;
+      }
+      setAccountRole("seller");
+      setAuthMode("signin");
+      setNotice("authNotice", "Sign in or create a seller account to publish a listing.", false);
+      openModal("authModal");
+    }
+    function loadSupabaseSdk() {
+      if (window.supabase && typeof window.supabase.createClient === "function") return Promise.resolve(window.supabase);
+      if (supabaseSdkPromise) return supabaseSdkPromise;
+      supabaseSdkPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+        script.onload = () => {
+          if (window.supabase && typeof window.supabase.createClient === "function") resolve(window.supabase);
+          else {
+            supabaseSdkPromise = null;
+            reject(new Error("Supabase's browser library loaded without its client API."));
+          }
+        };
+        script.onerror = () => {
+          supabaseSdkPromise = null;
+          reject(new Error("Could not load Supabase's browser library. Check your internet connection and try again."));
+        };
+        document.head.appendChild(script);
+      });
+      return supabaseSdkPromise;
+    }
+    async function connectSupabase(url, key) {
+      const projectUrl = new URL(url.trim());
+      const publicKey = key.trim();
+      if (projectUrl.protocol !== "https:" && projectUrl.hostname !== "localhost") {
+        throw new Error("Use your Supabase HTTPS project URL.");
+      }
+      if (!publicKey) throw new Error("Enter your Supabase publishable or anon key.");
+      if (/service_role|sb_secret/i.test(publicKey)) {
+        throw new Error("A secret or service_role key cannot be used in a browser. Use the publishable or anon key.");
+      }
+      const sdk = await loadSupabaseSdk();
+      const client = sdk.createClient(projectUrl.origin, publicKey);
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      if (authSubscription) authSubscription.unsubscribe();
+      supabaseClient = client;
+      const subscription = client.auth.onAuthStateChange((event, session) => {
+        updateAuthUI(session ? session.user : null, event === "INITIAL_SESSION" || event === "SIGNED_IN");
+        if (event !== "INITIAL_SESSION") {
+          loadUserData().catch(showAppError);
+        }
+      });
+      authSubscription = subscription.data.subscription;
+      updateAuthUI(data.session ? data.session.user : null, Boolean(data.session));
+      await loadMarketplaceData();
+      if (data.session) await loadUserData();
+    }
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      $("#cameraVideo").srcObject = null;
+    }
+    function initializeSupabase() {
+      $("#supabaseUrl").value = SUPABASE_CONFIG.url;
+      $("#supabaseKey").value = SUPABASE_CONFIG.key;
+      connectSupabase(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key).catch(showAppError);
+    }
+    async function loadMarketplaceData() {
+      if (!supabaseClient) throw new Error("Supabase is not connected.");
+      const { data, error } = await supabaseClient
+        .from("marketplace_listings")
+        .select("id, owner_id, title, category, listing_type, price, unit, location, seller_name, description, media_path, media_type, tag, verified")
+        .eq("status", "active")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      const loaded = (data || []).map((listing) => ({
+        id: listing.id,
+        ownerId: listing.owner_id,
+        title: listing.title,
+        category: listing.category || "",
+        type: listing.listing_type,
+        price: Number(listing.price),
+        unit: listing.unit || "",
+        location: listing.location,
+        seller: listing.seller_name,
+        description: listing.description || "",
+        verified: listing.verified,
+        tag: listing.tag || "Listing",
+        emoji: listing.listing_type === "Venue" ? "⌂" : listing.listing_type === "Service" ? "✳" : "✦",
+        tone: "tone-sage",
+        mediaPath: listing.media_path,
+        media: listing.media_path ? supabaseClient.storage.from("listing-media").getPublicUrl(listing.media_path).data.publicUrl : "",
+        mediaType: listing.media_type || ""
+      }));
+      products.splice(0, products.length, ...loaded);
+      renderProducts();
+      if (accountState.user) renderDashboard();
+    }
+    async function loadUserData() {
+      const user = accountState.user;
+      if (!supabaseClient || !user) {
+        state.savedIds = [];
+        chats.splice(0);
+        bookingRequests.splice(0);
+        accountState.displayName = "";
+        renderChats();
+        return;
+      }
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("account_type, display_name")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile) throw new Error("Your Trade Link profile is missing. Contact the site owner for help.");
+      accountState.role = profile.account_type;
+      accountState.displayName = profile.display_name;
+      updateAuthUI(user, false);
+
+      const favoritesRequest = accountState.role === "buyer"
+        ? supabaseClient.from("marketplace_favorites").select("listing_id").eq("user_id", user.id)
+        : Promise.resolve({ data: [], error: null });
+      const { data: favorites, error: favoritesError } = await favoritesRequest;
+      if (favoritesError) throw favoritesError;
+      state.savedIds = (favorites || []).map((favorite) => String(favorite.listing_id));
+
+      const { data: conversations, error: conversationsError } = await supabaseClient
+        .from("marketplace_conversations")
+        .select("id, listing_id, buyer_id, seller_id")
+        .or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`)
+        .order("created_at", { ascending: false });
+      if (conversationsError) throw conversationsError;
+      const conversationRows = conversations || [];
+      const conversationIds = conversationRows.map((conversation) => conversation.id);
+      const { data: messages, error: messagesError } = conversationIds.length
+        ? await supabaseClient.from("marketplace_messages")
+          .select("id, conversation_id, sender_id, body, created_at")
+          .in("conversation_id", conversationIds)
+          .order("created_at", { ascending: true })
+        : { data: [], error: null };
+      if (messagesError) throw messagesError;
+
+      const participantIds = [...new Set(conversationRows.flatMap((conversation) => [conversation.buyer_id, conversation.seller_id]))];
+      const { data: profiles, error: profilesError } = participantIds.length
+        ? await supabaseClient.from("profiles").select("user_id, display_name").in("user_id", participantIds)
+        : { data: [], error: null };
+      if (profilesError) throw profilesError;
+      const displayNames = new Map((profiles || []).map((entry) => [entry.user_id, entry.display_name]));
+      const messagesByConversation = new Map();
+      for (const message of messages || []) {
+        if (!messagesByConversation.has(message.conversation_id)) messagesByConversation.set(message.conversation_id, []);
+        messagesByConversation.get(message.conversation_id).push({
+          text: message.body,
+          mine: message.sender_id === user.id
+        });
+      }
+      const nextChats = conversationRows.map((conversation) => {
+        const isSeller = conversation.seller_id === user.id;
+        const otherUserId = isSeller ? conversation.buyer_id : conversation.seller_id;
+        const listing = products.find((product) => String(product.id) === String(conversation.listing_id));
+        const name = displayNames.get(otherUserId) || (isSeller ? "Buyer" : "Seller");
+        const thread = messagesByConversation.get(conversation.id) || [];
+        return {
+          id: conversation.id,
+          listingId: conversation.listing_id,
+          buyerId: conversation.buyer_id,
+          sellerOwnerId: conversation.seller_id,
+          name: `${name}${listing ? ` · ${listing.title}` : ""}`,
+          initials: name.slice(0, 2).toUpperCase(),
+          preview: thread.length ? thread[thread.length - 1].text : "Conversation started",
+          messages: thread
+        };
+      });
+      chats.splice(0, chats.length, ...nextChats);
+      state.selectedChat = Math.min(state.selectedChat, Math.max(chats.length - 1, 0));
+
+      const { data: bookings, error: bookingsError } = await supabaseClient
+        .from("marketplace_bookings")
+        .select("id, listing_id, requester_id, owner_id, preferred_date, guest_count, contact_email, notes, status")
+        .order("created_at", { ascending: false });
+      if (bookingsError) throw bookingsError;
+      bookingRequests.splice(0, bookingRequests.length, ...(bookings || []).map((booking) => {
+        const listing = products.find((product) => String(product.id) === String(booking.listing_id));
+        return {
+          id: booking.id,
+          listingId: booking.listing_id,
+          venueName: listing ? listing.title : "Venue",
+          date: booking.preferred_date,
+          guests: booking.guest_count,
+          email: booking.contact_email,
+          notes: booking.notes,
+          status: booking.status,
+          price: listing ? listing.price : 0,
+          ownerId: booking.owner_id,
+          requesterId: booking.requester_id
+        };
+      }));
+      state.savedIds = accountState.role === "buyer" ? state.savedIds : [];
+      renderProducts();
+      renderDashboard();
+      if ($("#chatModal").classList.contains("open")) renderChats();
+    }
+    function renderChats() {
+      const availableChats = chats.map((chat, index) => ({ chat, index })).filter(({ chat }) => {
+        if (!accountState.user) return false;
+        return accountState.role === "seller" ? chat.sellerOwnerId === accountState.user.id : chat.buyerId === accountState.user.id;
+      });
+      if (!availableChats.length) {
+        $("#chatList").innerHTML = `<div class="dashboard-empty">${accountState.user ? "No conversations yet." : "Sign in to view your conversations."}</div>`;
+        $("#conversationTitle").textContent = accountState.user ? "Your inbox is clear" : "Sign in to continue";
+        $("#messages").innerHTML = "";
+        $("#chatInput").disabled = !accountState.user;
+        $("#chatForm button[type='submit']").disabled = !accountState.user;
+        return;
+      }
+      if (!availableChats.some(({ index }) => index === state.selectedChat)) state.selectedChat = availableChats[0].index;
+      $("#chatInput").disabled = false;
+      $("#chatForm button[type='submit']").disabled = false;
+      $("#chatList").innerHTML = availableChats.map(({ chat, index }) => `
+        <button class="chat-person ${index === state.selectedChat ? "active" : ""}" data-chat="${index}">
+          <span class="avatar">${escapeHtml(chat.initials)}</span><span><strong>${escapeHtml(chat.name)}</strong><small>${escapeHtml(chat.preview)}</small></span>
+        </button>`).join("");
+      const chat = chats[state.selectedChat];
+      $("#conversationTitle").textContent = chat.name;
+      $("#messages").innerHTML = chat.messages.map((message) => `<div class="message ${message.mine ? "mine" : ""}">${escapeHtml(message.text)}</div>`).join("");
+      $("#messages").scrollTop = $("#messages").scrollHeight;
+    }
+    function openMessages() {
+      if (!accountState.user) {
+        setAccountRole("buyer");
+        setAuthMode("signin");
+        setNotice("authNotice", "Sign in to view messages with sellers.", false);
+        openModal("authModal");
+        return;
+      }
+      renderChats();
+      openModal("chatModal");
+    }
+    function setReviewRating(rating) {
+      state.reviewRating = rating;
+      document.querySelectorAll("#reviewStars [data-rating]").forEach((button) => {
+        const selected = Number(button.dataset.rating) <= rating;
+        button.textContent = selected ? "★" : "☆";
+        button.setAttribute("aria-pressed", String(Number(button.dataset.rating) === rating));
+      });
+    }
+    function refreshReviewForm() {
+      const product = state.detailProduct;
+      const user = accountState.user;
+      const eligible = Boolean(user && accountState.role === "buyer" && product && product.ownerId !== user.id);
+      const canReview = eligible && state.reviewsLoaded;
+      $("#reviewForm").hidden = !canReview;
+      $("#reviewPrompt").hidden = canReview;
+      $("#reviewSignInButton").hidden = Boolean(user);
+      if (!user) $("#reviewPromptText").textContent = "Sign in to rate and comment.";
+      else if (accountState.role !== "buyer") $("#reviewPromptText").textContent = "Only buyer accounts can leave reviews.";
+      else if (product && product.ownerId === user.id) $("#reviewPromptText").textContent = "You can’t review your own listing.";
+      else $("#reviewPromptText").textContent = "Reviews are loading or unavailable. Check your Supabase setup below.";
+      const ownReview = eligible && state.reviewsLoaded ? state.reviews.find((review) => review.reviewer_id === user.id) : null;
+      state.myReview = ownReview || null;
+      $("#reviewFormTitle").textContent = ownReview ? "Update your review" : "Leave a review";
+      $("#reviewSubmit").textContent = ownReview ? "Update review" : "Post review";
+      $("#reviewComment").value = ownReview ? ownReview.comment : "";
+      setReviewRating(ownReview ? ownReview.rating : 0);
+    }
+    function renderProductReviews(reviews) {
+      if (!reviews.length) {
+        $("#productReviewSummary").textContent = "No ratings yet.";
+        $("#productReviewList").innerHTML = '<div class="dashboard-empty">Be the first to share your experience.</div>';
+      } else {
+        const average = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length;
+        $("#productReviewSummary").innerHTML = `<strong class="review-stars">★ ${average.toFixed(1)}</strong> · ${reviews.length} ${reviews.length === 1 ? "review" : "reviews"}`;
+        $("#productReviewList").innerHTML = reviews.map((review) => {
+          const date = new Date(review.created_at);
+          const dateLabel = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString();
+          return `<article class="review-item">
+            <div class="review-item-head"><strong>${escapeHtml(review.reviewer_name)}</strong><span><span class="review-stars" aria-label="${review.rating} out of 5 stars">${"★".repeat(review.rating)}</span> <time>${escapeHtml(dateLabel)}</time></span></div>
+            <p>${escapeHtml(review.comment)}</p>
+          </article>`;
+        }).join("");
+      }
+    }
+    async function loadProductReviews(product) {
+      const loadId = ++state.reviewLoadId;
+      const productId = String(product.id);
+      state.reviewsLoaded = false;
+      state.reviews = [];
+      state.myReview = null;
+      $("#productReviewSummary").textContent = "Loading reviews…";
+      $("#productReviewList").innerHTML = "";
+      refreshReviewForm();
+      if (!supabaseClient) {
+        $("#productReviewSummary").textContent = "Supabase is not connected.";
+        $("#productReviewList").innerHTML = '<div class="dashboard-empty">Connect Supabase to load product reviews.</div>';
+        return;
+      }
+      try {
+        const { data, error } = await supabaseClient
+          .from("product_reviews")
+          .select("reviewer_id, reviewer_name, rating, comment, created_at")
+          .eq("product_id", productId)
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        if (loadId !== state.reviewLoadId || !state.detailProduct || String(state.detailProduct.id) !== productId) return;
+        state.reviews = data || [];
+        state.reviewsLoaded = true;
+        renderProductReviews(state.reviews);
+        refreshReviewForm();
+      } catch (error) {
+        if (loadId !== state.reviewLoadId || !state.detailProduct || String(state.detailProduct.id) !== productId) return;
+        $("#productReviewSummary").textContent = "Reviews could not be loaded.";
+        $("#productReviewList").innerHTML = `<div class="dashboard-empty">Check the Supabase connection and run <strong>supabase_reviews.sql</strong> in your project’s SQL Editor. ${escapeHtml(error.message || String(error))}</div>`;
+      }
+    }
+    function showDetail(product) {
+      state.detailProduct = product;
+      $("#detailTitle").textContent = product.title;
+      $("#detailSeller").textContent = `${product.seller} · ${product.location}`;
+      $("#detailDescription").textContent = product.description || "Message the seller to learn more about this offer.";
+      $("#detailPrice").innerHTML = `${money(product.price)} <small>${escapeHtml(product.unit || "")}</small>`;
+      $("#detailContact").textContent = product.type === "Venue" ? "Request a booking" : "Message seller";
+      setNotice("reviewNotice", "", false);
+      openModal("detailModal");
+      loadProductReviews(product);
+    }
+    function renderVenueOptions(selectedId) {
+      const venues = products.filter((product) => product.type === "Venue");
+      $("#venueChoice").innerHTML = venues.map((venue) =>
+        `<option value="${escapeHtml(venue.id)}">${escapeHtml(venue.title)} · from ${money(venue.price)}${escapeHtml(venue.unit || "")}</option>`
+      ).join("");
+      if (selectedId !== undefined) $("#venueChoice").value = String(selectedId);
+    }
+
+    $("#searchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      showMarketplace();
+      state.query = $("#searchInput").value.trim().toLowerCase();
+      renderProducts();
+      $("#market").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#exploreNav").addEventListener("click", (event) => {
+      event.preventDefault();
+      showMarketplace();
+      $("#market").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#venuesNav").addEventListener("click", (event) => {
+      event.preventDefault();
+      showMarketplace();
+      $("#venues").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#howItWorksNav").addEventListener("click", (event) => {
+      event.preventDefault();
+      showMarketplace();
+      $("#how-it-works").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#dashboardNav").addEventListener("click", showRoleDashboard);
+    $("#dashboardPanelButton").addEventListener("click", () => {
+      closeModal($("#authModal"));
+      showRoleDashboard();
+    });
+    $("#buyerExploreButton").addEventListener("click", () => {
+      showMarketplace();
+      $("#market").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#sellerExploreButton").addEventListener("click", () => {
+      showMarketplace();
+      $("#market").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#sellerCreateListing").addEventListener("click", startSellerListing);
+    $("#buyerInboxButton").addEventListener("click", openMessages);
+    $("#sellerInboxButton").addEventListener("click", openMessages);
+    $("#categoryRow").addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-category]");
+      if (!chip) return;
+      state.category = chip.dataset.category;
+      $("#categoryRow").querySelectorAll(".chip").forEach((item) => item.classList.toggle("active", item === chip));
+      renderProducts();
+    });
+    ["minPrice", "maxPrice", "locationFilter", "typeFilter", "verifiedFilter", "sortFilter"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderProducts);
+      document.getElementById(id).addEventListener("change", renderProducts);
+    });
+    $("#resetFilters").addEventListener("click", () => {
+      ["minPrice", "maxPrice", "locationFilter"].forEach((id) => document.getElementById(id).value = "");
+      $("#typeFilter").value = "all";
+      $("#verifiedFilter").checked = false;
+      $("#sortFilter").value = "featured";
+      $("#searchInput").value = "";
+      state.query = "";
+      state.category = "All";
+      $("#categoryRow").querySelectorAll(".chip").forEach((chip, index) => chip.classList.toggle("active", index === 0));
+      renderProducts();
+    });
+    $("#sellButton").addEventListener("click", startSellerListing);
+    $("#sellButtonSecondary").addEventListener("click", startSellerListing);
+    $("#accountButton").addEventListener("click", () => {
+      setNotice("authNotice", "", false);
+      setNotice("signedInNotice", "", false);
+      openModal("authModal");
+    });
+    document.querySelectorAll("[data-role]").forEach((button) => {
+      button.addEventListener("click", () => setAccountRole(button.dataset.role));
+    });
+    $("#authModeToggle").addEventListener("click", () => setAuthMode(accountState.mode === "signin" ? "signup" : "signin"));
+    $("#openSupabaseSettings").addEventListener("click", () => {
+      setNotice("supabaseNotice", "", false);
+      openModal("supabaseSettingsModal");
+    });
+    $("#supabaseConfigForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = $("#supabaseConfigForm button[type='submit']");
+      button.disabled = true;
+      setNotice("supabaseNotice", "Connecting to Supabase…", false);
+      try {
+        await connectSupabase($("#supabaseUrl").value, $("#supabaseKey").value);
+        setNotice("supabaseNotice", "Supabase connected.", false);
+      } catch (error) {
+        setNotice("supabaseNotice", error.message || String(error), true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabaseClient) {
+        setNotice("authNotice", "Connect your Supabase project first, then sign in or create your account.", true);
+        return;
+      }
+      const button = $("#authSubmit");
+      button.disabled = true;
+      setNotice("authNotice", accountState.mode === "signup" ? "Creating your account…" : "Signing in…", false);
+      try {
+        const email = $("#authEmail").value.trim();
+        const password = $("#authPassword").value;
+        if (accountState.mode === "signup") {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { account_type: accountState.role, display_name: $("#authName").value.trim() } }
+          });
+          if (error) throw error;
+          if (data.session && data.user) {
+            updateAuthUI(data.user, true);
+            setNotice("signedInNotice", `Your ${accountState.role} account is ready.`, false);
+            if (accountState.pendingListing && accountState.role === "seller") {
+              accountState.pendingListing = false;
+              closeModal($("#authModal"));
+              openModal("listingModal");
+            } else if (accountState.pendingListing) {
+              setNotice("signedInNotice", "This is a buyer account. Sign out to switch to a seller account before posting.", true);
+            }
+          } else {
+            setAuthMode("signin");
+            setNotice("authNotice", "Account created. Check your email to confirm it, then sign in.", false);
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          if (!data.user) throw new Error("Supabase did not return an account for this sign-in.");
+          const savedRole = data.user.user_metadata && data.user.user_metadata.account_type;
+          let roleMessage = "";
+          if (savedRole === "buyer" || savedRole === "seller") {
+            if (accountState.role !== savedRole) {
+              roleMessage = `This email is registered as a ${savedRole} account. Opening that account type.`;
+            }
+            accountState.role = savedRole;
+          }
+          updateAuthUI(data.user, true);
+          if (accountState.pendingListing && accountState.role === "seller") {
+            accountState.pendingListing = false;
+            closeModal($("#authModal"));
+            openModal("listingModal");
+          } else if (accountState.pendingListing) {
+            setNotice("signedInNotice", `${roleMessage ? `${roleMessage} ` : ""}This is a buyer account. Sign out to switch to a seller account before posting.`, true);
+          } else if (roleMessage) {
+            setNotice("signedInNotice", roleMessage, false);
+          }
+        }
+      } catch (error) {
+        setNotice("authNotice", error.message || String(error), true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#signOutButton").addEventListener("click", async () => {
+      if (!supabaseClient) {
+        setNotice("signedInNotice", "Supabase is not connected on this device.", true);
+        return;
+      }
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        const listingRequested = accountState.pendingListing;
+        updateAuthUI(null);
+        if (listingRequested) {
+          setAccountRole("seller");
+          setNotice("authNotice", "You’re signed out. Sign in or create a seller account to post.", false);
+        }
+        setNotice("signedInNotice", "", false);
+      } catch (error) {
+        setNotice("signedInNotice", error.message || String(error), true);
+      }
+    });
+    $("#reviewSignInButton").addEventListener("click", () => {
+      setAuthMode("signin");
+      setNotice("authNotice", "Sign in to rate and comment.", false);
+      openModal("authModal");
+    });
+    $("#reviewStars").addEventListener("click", (event) => {
+      const star = event.target.closest("[data-rating]");
+      if (!star) return;
+      setReviewRating(Number(star.dataset.rating));
+      setNotice("reviewNotice", "", false);
+    });
+    $("#reviewForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const product = state.detailProduct;
+      const user = accountState.user;
+      const comment = $("#reviewComment").value.trim();
+      if (!product || !user) {
+        setNotice("reviewNotice", "Sign in before posting a review.", true);
+        return;
+      }
+      if (product.ownerId && product.ownerId === user.id) {
+        setNotice("reviewNotice", "You can’t review your own listing.", true);
+        return;
+      }
+      if (!supabaseClient || !state.reviewsLoaded) {
+        setNotice("reviewNotice", "Reviews aren’t ready. Check the Supabase connection and run the review table setup SQL.", true);
+        return;
+      }
+      if (state.reviewRating < 1 || state.reviewRating > 5 || !comment) {
+        setNotice("reviewNotice", "Choose a star rating and enter a comment.", true);
+        return;
+      }
+      const button = $("#reviewSubmit");
+      button.disabled = true;
+      setNotice("reviewNotice", "Saving your review…", false);
+      try {
+        const metadata = user.user_metadata || {};
+        const review = {
+          reviewer_name: accountState.displayName || (String(metadata.display_name || "").trim() || "Trade Link member").slice(0, 80),
+          rating: state.reviewRating,
+          comment,
+          updated_at: new Date().toISOString()
+        };
+        const request = state.myReview
+          ? supabaseClient.from("product_reviews").update(review).eq("product_id", String(product.id)).eq("reviewer_id", user.id)
+          : supabaseClient.from("product_reviews").insert({ ...review, product_id: String(product.id), reviewer_id: user.id });
+        const { error } = await request;
+        if (error) throw error;
+        setNotice("reviewNotice", "Your review has been saved.", false);
+        await loadProductReviews(product);
+      } catch (error) {
+        setNotice("reviewNotice", error.message || String(error), true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#messagesButton").addEventListener("click", openMessages);
+    $("#venueButton").addEventListener("click", () => {
+      ["minPrice", "maxPrice", "locationFilter"].forEach((id) => document.getElementById(id).value = "");
+      $("#verifiedFilter").checked = false;
+      $("#sortFilter").value = "featured";
+      $("#searchInput").value = "";
+      state.query = "";
+      $("#typeFilter").value = "Venue";
+      state.category = "Venues";
+      $("#categoryRow").querySelectorAll(".chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.category === "Venues"));
+      renderProducts();
+      $("#market").scrollIntoView({ behavior: "smooth" });
+    });
+    document.addEventListener("click", async (event) => {
+      const close = event.target.closest("[data-close]");
+      if (close) closeModal(close.closest(".modal-backdrop"));
+      if (event.target.classList.contains("modal-backdrop")) closeModal(event.target);
+      const favorite = event.target.closest(".favorite");
+      if (favorite) {
+        event.preventDefault();
+        if (!accountState.user || accountState.role !== "buyer") {
+          setAccountRole("buyer");
+          setAuthMode("signin");
+          setNotice("authNotice", "Sign in with a buyer account to save listings.", false);
+          openModal("authModal");
+          return;
+        }
+        const productId = favorite.closest(".card").querySelector("[data-detail]").dataset.detail;
+        const isSaved = state.savedIds.includes(productId);
+        favorite.disabled = true;
+        try {
+          const request = isSaved
+            ? supabaseClient.from("marketplace_favorites").delete().eq("user_id", accountState.user.id).eq("listing_id", productId)
+            : supabaseClient.from("marketplace_favorites").insert({ user_id: accountState.user.id, listing_id: productId });
+          const { error } = await request;
+          if (error) throw error;
+          await loadUserData();
+        } catch (error) {
+          showAppError(error);
+        } finally {
+          favorite.disabled = false;
+        }
+        return;
+      }
+      const detail = event.target.closest("[data-detail]");
+      if (detail) showDetail(products.find((product) => String(product.id) === detail.dataset.detail));
+      const chatChoice = event.target.closest("[data-chat]");
+      if (chatChoice) {
+        state.selectedChat = Number(chatChoice.dataset.chat);
+        renderChats();
+      }
+      const openChat = event.target.closest("[data-open-chat]");
+      if (openChat) {
+        state.selectedChat = Number(openChat.dataset.openChat);
+        openMessages();
+      }
+      const removeListing = event.target.closest("[data-remove-listing]");
+      if (removeListing && accountState.user && accountState.role === "seller") {
+        const product = products.find((entry) => String(entry.id) === removeListing.dataset.removeListing && entry.ownerId === accountState.user.id);
+        if (!product) return;
+        removeListing.disabled = true;
+        try {
+          const { error } = await supabaseClient.from("marketplace_listings").delete()
+            .eq("id", product.id)
+            .eq("owner_id", accountState.user.id);
+          if (error) throw error;
+          await loadMarketplaceData();
+          await loadUserData();
+          if (product.mediaPath) {
+            const { error: mediaError } = await supabaseClient.storage.from("listing-media").remove([product.mediaPath]);
+            if (mediaError) showAppError(new Error(`Listing removed, but its photo/video could not be deleted: ${mediaError.message}`));
+          }
+        } catch (error) {
+          showAppError(error);
+        } finally {
+          removeListing.disabled = false;
+        }
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(closeModal);
+    });
+
+    async function uploadListingMedia(file, contentType) {
+      if (!file && !cameraCapture) return { mediaPath: null, mediaType: null };
+      const source = file || cameraCapture;
+      const blob = file || await (await fetch(cameraCapture.url)).blob();
+      const type = contentType || source.type || blob.type;
+      const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+      const extension = extensions[type];
+      if (!extension) throw new Error("Choose a supported photo or video format (JPEG, PNG, WebP, GIF, MP4, WebM, or MOV).");
+      if (blob.size > 50 * 1024 * 1024) throw new Error("Listing media must be 50 MB or smaller.");
+      const mediaPath = `${accountState.user.id}/${crypto.randomUUID()}.${extension}`;
+      const { error } = await supabaseClient.storage.from("listing-media").upload(mediaPath, blob, { contentType: type, upsert: false });
+      if (error) throw error;
+      return { mediaPath, mediaType: type };
+    }
+
+    $("#listingForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!accountState.user || accountState.role !== "seller") {
+        closeModal($("#listingModal"));
+        startSellerListing();
+        return;
+      }
+      const file = $("#listingMedia").files[0];
+      const button = $("#listingForm button[type='submit']");
+      let uploadedMediaPath = null;
+      let listingSaved = false;
+      button.disabled = true;
+      setNotice("listingNotice", "Publishing your listing…", false);
+      try {
+        const category = $("#listingCategory").value.trim();
+        const categoryGroup = normalizeListingCategory(category);
+        const media = await uploadListingMedia(file, cameraCapture && cameraCapture.type);
+        uploadedMediaPath = media.mediaPath;
+        const listing = {
+          owner_id: accountState.user.id,
+          title: $("#listingName").value.trim(),
+          category,
+          listing_type: categoryGroup === "Venues" ? "Venue" : categoryGroup === "Services" ? "Service" : "Product",
+          price: Number($("#listingPrice").value),
+          location: $("#listingLocation").value.trim(),
+          seller_name: $("#listingSeller").value.trim(),
+          description: $("#listingDescription").value.trim(),
+          media_path: media.mediaPath,
+          media_type: media.mediaType,
+          tag: categoryGroup === "Venues" ? "New venue" : category || "New listing"
+        };
+        const { error } = await supabaseClient.from("marketplace_listings").insert(listing);
+        if (error) throw error;
+        listingSaved = true;
+        await loadMarketplaceData();
+        await loadUserData();
+        ["minPrice", "maxPrice", "locationFilter"].forEach((id) => document.getElementById(id).value = "");
+        $("#typeFilter").value = "all";
+        $("#verifiedFilter").checked = false;
+        $("#sortFilter").value = "featured";
+        state.category = "All";
+        state.query = "";
+        $("#searchInput").value = "";
+        $("#categoryRow").querySelectorAll(".chip").forEach((chip, index) => chip.classList.toggle("active", index === 0));
+        $("#listingForm").reset();
+        cameraCapture = null;
+        $("#cameraPreview").hidden = true;
+        $("#mediaNote").textContent = "Choose a file or take a photo with your camera.";
+        closeModal($("#listingModal"));
+        setNotice("appNotice", "Your listing is live on Trade Link.", false);
+        renderProducts();
+        renderDashboard();
+        $("#market").scrollIntoView({ behavior: "smooth" });
+      } catch (error) {
+        let message = listingSaved
+          ? `Your listing was saved, but the page could not refresh: ${error.message || String(error)}`
+          : error.message || String(error);
+        if (uploadedMediaPath && !listingSaved) {
+          const { error: cleanupError } = await supabaseClient.storage.from("listing-media").remove([uploadedMediaPath]);
+          if (cleanupError) message += ` Media cleanup also failed: ${cleanupError.message}`;
+        }
+        setNotice("listingNotice", message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#listingMedia").addEventListener("change", () => {
+      const file = $("#listingMedia").files[0];
+      if (file) {
+        cameraCapture = null;
+        $("#cameraPreview").hidden = true;
+        $("#mediaNote").textContent = `${file.name} selected`;
+      } else {
+        $("#mediaNote").textContent = "Choose a file or take a photo with your camera.";
+      }
+    });
+    $("#cameraButton").addEventListener("click", async () => {
+      setNotice("cameraNotice", "", false);
+      openModal("cameraModal");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setNotice("cameraNotice", "Camera access requires a supported browser on HTTPS or localhost.", true);
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        $("#cameraVideo").srcObject = cameraStream;
+        await $("#cameraVideo").play();
+      } catch (error) {
+        stopCamera();
+        setNotice("cameraNotice", error.message || "Could not open the camera. Check browser permissions and try again.", true);
+      }
+    });
+    $("#capturePhotoButton").addEventListener("click", () => {
+      const video = $("#cameraVideo");
+      if (!cameraStream || !video.videoWidth || !video.videoHeight) {
+        setNotice("cameraNotice", "Wait for the camera preview before taking a photo.", true);
+        return;
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      cameraCapture = { url: canvas.toDataURL("image/jpeg", 0.9), type: "image/jpeg" };
+      $("#listingMedia").value = "";
+      $("#cameraPreview").src = cameraCapture.url;
+      $("#cameraPreview").hidden = false;
+      $("#mediaNote").textContent = "Camera photo ready to publish with your listing.";
+      closeModal($("#cameraModal"));
+    });
+    $("#bookingForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!accountState.user || accountState.role !== "buyer") {
+        setAccountRole("buyer");
+        setAuthMode("signin");
+        setNotice("authNotice", "Sign in with a buyer account to request a venue booking.", false);
+        openModal("authModal");
+        return;
+      }
+      const venue = products.find((product) => String(product.id) === $("#venueChoice").value && product.type === "Venue");
+      if (!venue) {
+        setNotice("bookingNotice", "This venue is no longer available. Refresh the listings and try again.", true);
+        return;
+      }
+      const button = $("#bookingForm button[type='submit']");
+      button.disabled = true;
+      setNotice("bookingNotice", "Sending your booking request…", false);
+      try {
+        const { error } = await supabaseClient.from("marketplace_bookings").insert({
+          listing_id: venue.id,
+          requester_id: accountState.user.id,
+          owner_id: venue.ownerId,
+          preferred_date: $("#bookingDate").value,
+          guest_count: Number($("#guestCount").value),
+          contact_email: $("#bookingEmail").value.trim(),
+          notes: $("#bookingNotes").value.trim()
+        });
+        if (error) throw error;
+        await loadUserData();
+        setNotice("bookingNotice", `Your booking request for ${venue.title} was sent to the venue host.`, false);
+        $("#bookingForm").reset();
+      } catch (error) {
+        setNotice("bookingNotice", error.message || String(error), true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#chatForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = $("#chatInput").value.trim();
+      const chat = chats[state.selectedChat];
+      if (!text || !chat || !accountState.user) return;
+      const button = $("#chatForm button[type='submit']");
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.from("marketplace_messages").insert({
+          conversation_id: chat.id,
+          sender_id: accountState.user.id,
+          body: text
+        });
+        if (error) throw error;
+        $("#chatInput").value = "";
+        await loadUserData();
+      } catch (error) {
+        showAppError(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#detailContact").addEventListener("click", async () => {
+      const product = state.detailProduct;
+      if (product) {
+        if (product.type === "Venue") {
+          if (accountState.user && accountState.role === "buyer") $("#bookingEmail").value = accountState.user.email || "";
+          renderVenueOptions(product.id);
+          openModal("bookingModal");
+          return;
+        }
+        if (!accountState.user || accountState.role !== "buyer") {
+          setAccountRole("buyer");
+          setAuthMode("signin");
+          setNotice("authNotice", "Sign in with a buyer account to contact sellers.", false);
+          openModal("authModal");
+          return;
+        }
+        const button = $("#detailContact");
+        button.disabled = true;
+        try {
+          const { data: conversationId, error } = await supabaseClient.rpc("start_listing_conversation", { p_listing_id: product.id });
+          if (error) throw error;
+          closeModal($("#detailModal"));
+          await loadUserData();
+          state.selectedChat = chats.findIndex((chat) => chat.id === conversationId);
+          renderChats();
+          openModal("chatModal");
+        } catch (error) {
+          setNotice("reviewNotice", error.message || String(error), true);
+        } finally {
+          button.disabled = false;
+        }
+      }
+    });
+
+    renderProducts();
+    initializeSupabase();
+  </script>
+</body>
+</html>
